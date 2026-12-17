@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Marks Calculator</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2563eb">
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef2ff;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            max-width: 400px;
+            margin: auto;
+        }
+
+        input {
+            padding: 10px;
+            margin: 8px;
+            width: 80%;
+        }
+
+        button {
+            background: blue;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Student Marks Calculator</h2>
+
+    <input type="text" id="name"
+    placeholder="Enter Student Name">
+
+    <input type="number" id="m1"
+    placeholder="Subject 1 Marks">
+
+    <input type="number" id="m2"
+    placeholder="Subject 2 Marks">
+
+    <input type="number" id="m3"
+    placeholder="Subject 3 Marks">
+
+    <input type="number" id="m4"
+    placeholder="Subject 4 Marks">
+
+    <input type="number" id="m5"
+    placeholder="Subject 5 Marks">
+
+    <br><br>
+
+    <button onclick="calculate()">Calculate</button>
+
+    <div id="result"></div>
+
+</div>
+
+<script>
+
+function calculate() {
+
+    let name = document.getElementById("name").value;
+
+    let a = Number(document.getElementById("m1").value);
+    let b = Number(document.getElementById("m2").value);
+    let c = Number(document.getElementById("m3").value);
+    let d = Number(document.getElementById("m4").value);
+    let e = Number(document.getElementById("m5").value);
+
+    if (name.trim() === "" ||
+        [a,b,c,d,e].some(x => x < 0 || x > 100 || x === "")) {
+        alert("Enter valid details and marks!");
+        return;
+    }
+
+    let total = a+b+c+d+e;
+    let percentage = total/5;
+
+    let grade;
+
+    if (percentage >= 90) {
+        grade = "A";
+    }
+    else if (percentage >= 75) {
+        grade = "B";
+    }
+    else if (percentage >= 60) {
+        grade = "C";
+    }
+    else if (percentage >= 40) {
+        grade = "D";
+    }
+    else {
+        grade = "Fail";
+    }
+
+    document.getElementById("result").innerHTML =
+        "Student: " + name +
+        "<br>Total: " + total + "/500" +
+        "<br>Percentage: " + percentage + "%" +
+        "<br>Grade: " + grade;
+}
+
+
+
+</script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./service-worker.js");
+}
+</script>
+</body>
+</html>
